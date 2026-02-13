@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Colour Chart</h2>
+<table class="calendar">
+  <tbody>
+    {% for week in calendar_rows %}
+      <tr>
+        {% for cell in week %}
+          <td style="background-color: {{ cell.colour }}; width: 30px; height: 30px; text-align: center;">
+            {% if cell.colour != '#ffffff' and cell.colour != '#cccccc' %}
+              {{ cell.colour }}
+            {% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>Each cell shows the colour you selected for that day.</p>
+{% endblock %}

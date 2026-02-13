@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Sleep Chart</h2>
+<table class="calendar">
+  <tbody>
+    {% for week in calendar_rows %}
+      <tr>
+        {% for cell in week %}
+          <td style="width: 30px; height: 30px; text-align: center;">
+            {% if cell != 'o' and cell != '0' %}
+              {{ cell }}
+            {% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

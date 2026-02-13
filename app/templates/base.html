@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fortify 2026</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
+</head>
+<body style="text-align: center;">
+    <h1>Fortify 2026 ☃</h1>
+    <h4>by annabelle<br> for david</h4>
+    <p>A daily set of nudges to remember the joy of the journey</p>
+
+    <div class="container">
+        <img src="/static/images/jan26.jpg" alt="Monthly image" style="max-height:200px; margin:10px;">
+        <div>
+            {% block content %}
+            <h2>Daily Journal Entry</h2>
+            <form method="POST">
+            <div>
+                <label for="colour">Which colour represents today?</label>
+                <select name="colour" id="colour" required>
+                {% for option in questions[0].options %}
+                    <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="sleep">How rested are you?</label>
+                <select name="sleep" id="sleep" required>
+                {% for option in questions[1].options %}
+                    <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="consistency">Consistency</label>
+                <input type="text" name="consistency" id="consistency" maxlength="256">
+            </div>
+            <div>
+                <label for="productivity">Productivity</label>
+                <input type="text" name="productivity" id="productivity" maxlength="256">
+            </div>
+            <div>
+                <label for="anticipatory">Anticipatory</label>
+                <input type="text" name="anticipatory" id="anticipatory" maxlength="256">
+            </div>
+            <button type="submit">Submit</button>
+            </form>
+            {% endblock %}
+            </div>
+    </div>
+    <div style="margin-bottom:20px;">
+        <a href="{{ url_for('main.home') }}">Home</a> | 
+        <a href="{{ url_for('main.colour_chart') }}">Colour Chart</a> |
+        <a href="{{ url_for('main.sleep_chart') }}">Sleep Chart</a>  | 
+        <a href="{{ url_for('main.summary') }}">Summary</a>
+    </div>
+</body>
+</html>
